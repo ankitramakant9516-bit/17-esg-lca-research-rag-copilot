@@ -131,7 +131,7 @@ def main() -> None:
             "allocation_method",
             "gap_count",
         ]
-        st.dataframe(gap_df[display_cols], use_container_width=True, hide_index=True)
+        st.dataframe(gap_df[display_cols], width="stretch", hide_index=True)
 
         valid_grid_df = gap_df.dropna(subset=["grid_factor_kg_co2e_kwh"]).sort_values("grid_factor_kg_co2e_kwh")
         if not valid_grid_df.empty:
@@ -145,7 +145,7 @@ def main() -> None:
                 labels={"grid_factor_kg_co2e_kwh": "Grid Factor (kg CO2e/kWh)", "document": "Study Document"},
             )
             fig.update_layout(height=380, margin=dict(l=20, r=20, t=50, b=20))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         st.download_button(
             "Download Comparative Gap Matrix (CSV)",
